@@ -1,0 +1,6 @@
+# Yerel notlar ve geliştirme ayarları — depoya girmez
+ASISTAN.md
+.claude/
+node_modules/
+.DS_Store
+Thumbs.db

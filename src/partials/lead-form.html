@@ -1,0 +1,40 @@
+          <form class="donate-options__form" id="lead-form" action="https://formsubmit.co/esenleringilizkulturr@gmail.com" method="POST" data-ajax novalidate>
+            <h2 class="form-head" id="form-title">Detaylı Bilgi Almak İçin</h2>
+            <p class="form-sub">HEMEN FORMU DOLDUR</p>
+            <input type="hidden" name="_subject" value="Web sitesi: yeni ön kayıt talebi">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="Kaynak" value="Sayfa içi bilgi formu">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field">
+              <label class="sr-only" for="f-name">Ad Soyad</label>
+              <input id="f-name" name="Ad Soyad" type="text" autocomplete="name" placeholder="Adsoyad" required minlength="3">
+              <p class="field__error" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="f-phone">Telefon</label>
+              <input id="f-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon No" required>
+              <p class="field__error" id="f-phone-err"></p>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="f-email">E-posta</label>
+              <input id="f-email" name="E-posta" type="email" autocomplete="email" placeholder="Email Adresiniz">
+              <p class="field__error" id="f-email-err"></p>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="f-course">İlgilendiğiniz eğitim</label>
+              <select id="f-course" name="Eğitim" class="donate-select" required>
+<!-- @include course-options -->
+              </select>
+              <p class="field__error" id="f-course-err"></p>
+            </div>
+            <div class="field field--check">
+              <label class="check">
+                <input id="f-kvkk" name="KVKK onayı" type="checkbox" value="Onaylandı" required>
+                <span><a href="kvkk.html" target="_blank">KVKK aydınlatma metnini</a> okudum, benimle iletişime geçilmesini kabul ediyorum.</span>
+              </label>
+              <p class="field__error" id="f-kvkk-err"></p>
+            </div>
+            <button type="submit" class="grb-border-btn form-submit"><span data-label>Arama Talep Et</span></button>
+            <div class="form__status" role="status" aria-live="polite"></div>
+          </form>
