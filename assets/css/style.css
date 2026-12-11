@@ -239,7 +239,8 @@ strong { color: var(--ink); }
 .mega__promo .grb-btn { height: 50px; line-height: 50px; font-size: 14px; padding: 0 5px 0 18px; min-width: 0; }
 
 /* iki buton yan yana sığsın diye biraz daha küçük; menü paneli logonun üstüne taşmamalı */
-.header__btn { display: flex; gap: 6px; margin-left: 0; margin-top: 20px; flex-shrink: 0; }
+/* butonlar menüden biraz uzak dursun diye 10px sağa: margin yerine left, böylece menü paneli genişleyip logoya binmez */
+.header__btn { position: relative; left: 10px; display: flex; gap: 6px; margin-left: 0; margin-top: 20px; flex-shrink: 0; }
 .header__btn .grb-btn { font-size: 14px; }
 .header__info-btn { min-width: 0; padding: 0 16px; }
 .header__btn .grb-btn:not(.header__info-btn) { padding: 0 5px 0 14px; }
