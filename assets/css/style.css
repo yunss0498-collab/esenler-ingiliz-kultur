@@ -176,19 +176,20 @@ strong { color: var(--ink); }
 .menu-bg svg { display: block; max-width: none; }
 
 .main-menu > ul { display: flex; }
-.main-menu > ul > li { margin: 0 9px; }
+.main-menu > ul > li { margin: 0; }
+/* hap linkin kendi içinde kalsın diye boşluk linkin iç dolgusunda: hover'da komşu kelimelere taşmaz */
 .main-menu > ul > li > a {
   position: relative; display: inline-block; font-size: 13px; color: var(--ink); text-transform: uppercase;
-  padding: 40px 0; line-height: 20px; font-weight: 500; white-space: nowrap;
+  padding: 40px var(--menu-px, 10px); line-height: 20px; font-weight: 500; white-space: nowrap;
 }
+.main-menu > ul > li.has-mega > a { padding-right: calc(var(--menu-px, 10px) + 14px); }
 /* kırmızı hap (ana sitedeki hover) */
 .main-menu > ul > li > a::before {
-  content: ""; position: absolute; width: calc(100% + 24px); height: 30px; top: 50%; left: -12px;
+  content: ""; position: absolute; left: 0; right: 0; height: 30px; top: 50%;
   transform: translateY(-50%); border-radius: 3px; background: var(--red); z-index: -1; opacity: 0; visibility: hidden;
 }
-.main-menu > ul > li.has-mega > a::before { width: calc(100% + 38px); }
 .main-menu > ul > li.has-mega > a::after {
-  content: ""; position: absolute; right: -14px; top: 50%; width: 6px; height: 6px; margin-top: -5px;
+  content: ""; position: absolute; right: var(--menu-px, 10px); top: 50%; width: 6px; height: 6px; margin-top: -5px;
   border-right: 2px solid #fffbee; border-bottom: 2px solid #fffbee; transform: rotate(45deg);
   opacity: 0; visibility: hidden; transition: .3s ease-out;
 }
@@ -257,7 +258,7 @@ strong { color: var(--ink); }
 @media (min-width: 1200px) and (max-width: 1399px) {
   .logo-bg { left: -130px; }
   .menu-bg { left: -65px; }
-  .main-menu > ul > li { margin: 0 8px; }
+  .main-menu { --menu-px: 8px; }
   .header__btn { margin-left: 8px; }
 }
 @media (min-width: 992px) and (max-width: 1199px) {
@@ -266,7 +267,7 @@ strong { color: var(--ink); }
   .logo__link img { max-width: 175px; }
   .logo-bg { left: -115px; }
   .menu-bg { left: -96px; }
-  .main-menu > ul > li { margin: 0 7px; }
+  .main-menu { --menu-px: 7px; }
   .header__btn { margin-left: 10px; }
   .header__btn .grb-btn:not(.header__info-btn) { display: none; }
   .header__info-btn { padding: 0 16px; font-size: 14px; }
