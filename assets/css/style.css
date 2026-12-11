@@ -176,26 +176,31 @@ strong { color: var(--ink); }
 .menu-bg svg { display: block; max-width: none; }
 
 .main-menu > ul { display: flex; }
+.main-menu { --menu-m: 9px; --menu-px: calc(var(--menu-m) - 44px / 14); }
 .main-menu > ul > li { margin: 0; }
-/* hap linkin kendi içinde kalsın diye boşluk linkin iç dolgusunda: hover'da komşu kelimelere taşmaz */
+/* hap linkin kendi içinde kalsın diye boşluk linkin iç dolgusunda: hover'da komşu kelimelere taşmaz.
+   Toplam menü genişliği eskisiyle birebir aynı: eski li margin'i --menu-m; 7 başlıkta 14 dolgu + 4 oklu başlıkta 11px ok payı
+   = 14 x m, yani dolgu = m - 44/14. Ok her zaman görünür, böylece yazı+ok tek parça gibi durur ve aralıklar eşit görünür —
+   menü paneli sağa yaslı olduğundan genişlerse sol kıvrımı logonun üstüne biner. */
 .main-menu > ul > li > a {
   position: relative; display: inline-block; font-size: 13px; color: var(--ink); text-transform: uppercase;
-  padding: 40px var(--menu-px, 10px); line-height: 20px; font-weight: 500; white-space: nowrap;
+  padding: 40px var(--menu-px); line-height: 20px; font-weight: 500; white-space: nowrap;
 }
-.main-menu > ul > li.has-mega > a { padding-right: calc(var(--menu-px, 10px) + 14px); }
+.main-menu > ul > li.has-mega > a { padding-right: calc(var(--menu-px) + 11px); }
 /* kırmızı hap (ana sitedeki hover) */
 .main-menu > ul > li > a::before {
   content: ""; position: absolute; left: 0; right: 0; height: 30px; top: 50%;
   transform: translateY(-50%); border-radius: 3px; background: var(--red); z-index: -1; opacity: 0; visibility: hidden;
 }
 .main-menu > ul > li.has-mega > a::after {
-  content: ""; position: absolute; right: var(--menu-px, 10px); top: 50%; width: 6px; height: 6px; margin-top: -5px;
-  border-right: 2px solid #fffbee; border-bottom: 2px solid #fffbee; transform: rotate(45deg);
-  opacity: 0; visibility: hidden; transition: .3s ease-out;
+  content: ""; position: absolute; right: calc(var(--menu-px) + 1px); top: 50%; width: 5px; height: 5px; margin-top: -4px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+  opacity: .55; transition: .3s ease-out;
 }
 .main-menu > ul > li:hover > a, .main-menu > ul > li:focus-within > a { color: #fffbee; }
 .main-menu > ul > li:hover > a::before, .main-menu > ul > li:hover > a::after,
 .main-menu > ul > li:focus-within > a::before, .main-menu > ul > li:focus-within > a::after { opacity: 1; visibility: visible; }
+.main-menu > ul > li.is-current > a::after { opacity: 1; }
 
 /* ---------- Mega menü: sayfa genişliğinde, ana sitedeki açılır menünün renkleriyle ---------- */
 /* --mega-left ve --mega-w main.js'de hesaplanır: panel ekranın solundan sağına uzanır */
@@ -258,7 +263,7 @@ strong { color: var(--ink); }
 @media (min-width: 1200px) and (max-width: 1399px) {
   .logo-bg { left: -130px; }
   .menu-bg { left: -65px; }
-  .main-menu { --menu-px: 8px; }
+  .main-menu { --menu-m: 8px; }
   .header__btn { margin-left: 8px; }
 }
 @media (min-width: 992px) and (max-width: 1199px) {
@@ -267,7 +272,7 @@ strong { color: var(--ink); }
   .logo__link img { max-width: 175px; }
   .logo-bg { left: -115px; }
   .menu-bg { left: -96px; }
-  .main-menu { --menu-px: 7px; }
+  .main-menu { --menu-m: 7px; }
   .header__btn { margin-left: 10px; }
   .header__btn .grb-btn:not(.header__info-btn) { display: none; }
   .header__info-btn { padding: 0 16px; font-size: 14px; }
