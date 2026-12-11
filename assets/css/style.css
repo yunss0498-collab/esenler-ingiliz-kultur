@@ -695,7 +695,7 @@ strong { color: var(--ink); }
 .lead-modal::backdrop { background: rgba(4, 0, 33, .7); }
 .lead-modal[open] { animation: modalIn .3s ease-out; }
 @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-.lead-modal__box { position: relative; display: grid; grid-template-columns: 380px minmax(0, 1fr); background: var(--red); border-radius: 15px; overflow: hidden; max-height: calc(100dvh - 30px); }
+.lead-modal__box { position: relative; display: grid; grid-template-columns: 380px minmax(0, 1fr); background: var(--navy); border-radius: 15px; overflow: hidden; max-height: calc(100dvh - 30px); }
 .lead-modal__aside { position: relative; }
 .lead-modal__aside img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lead-modal__aside::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(41, 35, 92, .15) 30%, rgba(41, 35, 92, .92) 100%); }
@@ -705,7 +705,6 @@ strong { color: var(--ink); }
 .lead-modal__phone { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 18px; font-weight: 700; }
 .lead-modal__phone .ico { color: var(--yellow); }
 .lead-modal__form { margin: 0; border-radius: 0; box-shadow: none; overflow-y: auto; }
-.lead-modal__form .form-head { border-radius: 0; padding-right: 60px; padding-left: 60px; }
 .lead-modal__close {
   position: absolute; z-index: 2; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0;
   background: var(--grey); color: var(--ink); font-size: 16px; display: flex; align-items: center; justify-content: center;
@@ -819,15 +818,11 @@ strong { color: var(--ink); }
 .result__level { font-family: Glory, sans-serif; font-size: 80px; font-weight: 700; line-height: 1; color: var(--red); }
 .result__name { font-size: 24px; margin: 12px 0 14px; }
 .result__bars { margin: 26px 0 34px; }
-.result__bars li { display: grid; grid-template-columns: 34px 1fr 44px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.result__bars li { display: grid; grid-template-columns: 56px 1fr 44px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 14px; font-weight: 500; color: var(--ink); }
 .result__track { height: 8px; background: #f2f2f2; border-radius: 4px; overflow: hidden; }
 .result__fill { height: 100%; background: var(--purple); }
 .result-form { margin-bottom: 0; }
 .result-form .quiz__restart { display: block; margin: 22px auto 0; background: none; border: 0; color: #fff; font-size: 14px; text-decoration: underline; }
-.quiz__aside img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 25px; }
-.quiz__aside .about-points { margin: 30px 0; }
-.quiz__aside .about-points > li + li { border-top: 1px solid #ece8ff; }
-.quiz__aside .grb-btn { padding: 0 5px 0 20px; }
 @media (max-width: 767px) {
   .quiz-area { padding-top: 80px; }
   .quiz { padding: 30px 20px; }
@@ -843,4 +838,156 @@ strong { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+
+/* =========================================================
+   SİMGELİ FORM ALANLARI (ana sayfa bandı + Bilgi Al açılır formu)
+   ========================================================= */
+.ifield { position: relative; text-align: left; }
+.ifield > .ico { position: absolute; left: 18px; top: 18px; width: 16px; height: 16px; color: #9d9ab8; pointer-events: none; }
+.ifield input, .ifield select {
+  display: block; width: 100%; height: 52px; border: 0; border-radius: 26px; background: #fff; color: var(--ink);
+  padding: 0 18px 0 44px; font-size: 14px; outline: none; transition: box-shadow .2s;
+}
+.ifield select {
+  appearance: none; cursor: pointer; padding-right: 36px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23555' stroke-width='1.6' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+.ifield input::placeholder { color: #8f8ca6; }
+.ifield input:focus, .ifield select:focus { box-shadow: 0 0 0 3px rgba(255, 196, 0, .65); }
+.ifield.has-error input, .ifield.has-error select { box-shadow: 0 0 0 2px var(--yellow); }
+.ifield .field__error, .lead-band__check .field__error, .lead-modal__form .field__error { width: auto; margin: 6px 0 0 18px; color: var(--yellow); font-size: 12px; line-height: 16px; text-align: left; }
+/* kutulu simge (açılır form): solda gri simge kutusu */
+.ifield--box .ifield__icon {
+  position: absolute; left: 0; top: 0; width: 58px; height: 54px; display: flex; align-items: center; justify-content: center;
+  background: #f3f3f7; border-right: 1px solid #e2e2ea; border-radius: 27px 0 0 27px; color: var(--ink); font-size: 18px; pointer-events: none;
+}
+.ifield--box input, .ifield--box select { height: 54px; border-radius: 27px; padding-left: 74px; font-size: 15px; }
+
+/* ---------- Ana sayfa: yatay bilgi formu bandı ---------- */
+.lead-band { padding: 120px 0 90px; }
+.lead-band__box {
+  position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); margin-bottom: 30px;
+  border-radius: 15px; overflow: hidden; box-shadow: 0 24px 50px rgba(41, 35, 92, .22); color: #fff;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath fill='%23fff' fill-opacity='.045' d='m22 8 3.5 7.4 8 .9-6 5.5 1.6 8L22 25.8l-7.1 4 1.6-8-6-5.5 8-.9zm46 44 2.6 5.5 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z'/%3E%3C/svg%3E"),
+    linear-gradient(120deg, #322b72 0%, var(--navy) 55%, #1f1a4a 100%);
+}
+.lead-band__img { position: relative; min-height: 100%; }
+.lead-band__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lead-band__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(41, 35, 92, 0) 45%, rgba(41, 35, 92, .85) 88%, var(--navy) 100%); }
+.lead-band__form { padding: 46px 46px 40px 34px; }
+.lead-band__eyebrow { color: var(--yellow); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+.lead-band__title { color: #fff; font-size: 34px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 8px; }
+.lead-band__sub { color: rgba(255, 255, 255, .78); font-size: 15px; line-height: 1.6; margin-bottom: 26px; }
+.lead-band__fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr) auto; gap: 14px; align-items: start; }
+.lead-band__btn {
+  height: 52px; padding: 0 34px; border: 0; border-radius: 26px; background: var(--red); color: #fff;
+  font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 5px 0 var(--ink); transition: transform .2s, box-shadow .2s, background .2s;
+}
+.lead-band__btn:hover { background: #c70511; }
+.lead-band__btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.lead-band__btn:disabled { opacity: .7; cursor: wait; }
+.lead-band__check .check { width: auto; margin: 18px 0 0; color: rgba(255, 255, 255, .85); }
+.lead-band__check .check input { accent-color: var(--red); }
+.lead-band .form__status { width: auto; margin: 16px 0 0; }
+@media (max-width: 1399px) { .lead-band__box { grid-template-columns: 250px minmax(0, 1fr); } .lead-band__form { padding-left: 26px; padding-right: 34px; } }
+@media (max-width: 1199px) {
+  .lead-band__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lead-band__btn { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 991px) {
+  .lead-band { padding: 90px 0 60px; }
+  .lead-band__box { grid-template-columns: minmax(0, 1fr); }
+  .lead-band__img { display: none; }
+  .lead-band__form { padding: 40px 34px 34px; }
+  .lead-band__title { font-size: 28px; }
+}
+@media (max-width: 575px) {
+  .lead-band { padding: 70px 0 40px; }
+  .lead-band__form { padding: 32px 20px 28px; }
+  .lead-band__title { font-size: 24px; }
+  .lead-band__fields { grid-template-columns: minmax(0, 1fr); }
+  .lead-band__btn { width: 100%; }
+}
+
+/* ---------- Bilgi Al açılır formu: lacivert, sade ---------- */
+.lead-modal__form { padding: 48px 48px 38px; }
+.lead-modal__title { color: #fff; font-size: 30px; font-weight: 400; line-height: 1.2; margin-bottom: 26px; padding-right: 30px; }
+.lead-modal__title strong { font-weight: 700; }
+.lead-modal__form .ifield { margin-bottom: 14px; }
+.lead-modal__form .check { width: auto; margin: 6px 0 0; color: rgba(255, 255, 255, .88); }
+.lead-modal__form .check input { accent-color: var(--red); }
+.lead-modal__btn {
+  display: block; min-width: 200px; height: 54px; margin: 24px auto 0; padding: 0 44px; border: 0; border-radius: 27px;
+  background: var(--red); color: #fff; font-size: 17px; font-weight: 700; transition: background .2s;
+}
+.lead-modal__btn:hover { background: #c70511; }
+.lead-modal__btn:disabled { opacity: .7; cursor: wait; }
+.lead-modal__form .form__status { width: auto; margin: 16px 0 0; }
+.lead-modal__close { background: rgba(255, 255, 255, .14); color: #fff; }
+.lead-modal__close:hover { background: #fff; color: var(--ink); }
+@media (max-width: 575px) { .lead-modal__form { padding: 40px 22px 30px; } .lead-modal__title { font-size: 25px; } }
+
+/* =========================================================
+   EĞİTİMLERİMİZ SAYFASI — fotoğraflı program kartları
+   ========================================================= */
+.pcards { background: linear-gradient(160deg, var(--navy) 0%, #1b1641 100%); color: #fff; padding: 80px 0 110px; }
+.pcards__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, .18); border-left: 1px solid rgba(255, 255, 255, .18); }
+.pcard {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; overflow: hidden;
+  min-height: clamp(260px, 26vw, 340px); padding: clamp(22px, 2.6vw, 34px); color: #fff;
+  border-right: 1px solid rgba(255, 255, 255, .18); border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+.pcard__bg { position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat; opacity: .14; filter: grayscale(1); transform: scale(1.06); transition: opacity .6s ease, transform 1.2s ease, filter .6s ease; }
+.pcard::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 0, 33, .45) 0%, rgba(4, 0, 33, .92) 100%); opacity: 0; transition: opacity .6s ease; }
+.pcard__no { align-self: flex-start; padding-bottom: 6px; border-bottom: 1px solid var(--yellow); color: var(--yellow); font-size: 13px; font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.pcard__body { display: grid; }
+.pcard__title { font-size: clamp(20px, 1.7vw, 25px); font-weight: 500; line-height: 1.25; }
+.pcard__text, .pcard__more { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s ease, opacity .4s ease, margin .5s ease; }
+.pcard__text { color: rgba(255, 255, 255, .8); font-size: 15px; line-height: 1.55; }
+.pcard__more { display: inline-flex; align-items: center; gap: 8px; color: var(--yellow); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pcard__more .ico { font-size: 14px; }
+.pcard:hover .pcard__bg, .pcard:focus-visible .pcard__bg { opacity: 1; filter: none; transform: scale(1); }
+.pcard:hover::after, .pcard:focus-visible::after { opacity: 1; }
+.pcard:hover .pcard__text, .pcard:focus-visible .pcard__text { max-height: 6em; opacity: 1; margin-top: 10px; }
+.pcard:hover .pcard__more, .pcard:focus-visible .pcard__more { max-height: 2em; opacity: 1; margin-top: 16px; }
+@media (hover: none) {
+  .pcard__bg { opacity: .55; filter: none; transform: none; }
+  .pcard::after { opacity: 1; }
+  .pcard__text, .pcard__more { max-height: none; opacity: 1; }
+  .pcard__text { margin-top: 10px; }
+  .pcard__more { margin-top: 14px; }
+}
+@media (max-width: 991px) { .pcards { padding: 60px 0 80px; } .pcards__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pcards__grid { grid-template-columns: minmax(0, 1fr); } .pcard { min-height: 220px; } }
+
+/* =========================================================
+   SEVİYE TESPİT SINAVI — sınav türü seçimi, ortalanmış tek sütun
+   ========================================================= */
+.quiz-wrap { max-width: 880px; margin: 0 auto; }
+.quiz [hidden] { display: none !important; }
+.quiz__title { font-size: 32px; margin-bottom: 10px; }
+.quiz__intro { max-width: 620px; margin-bottom: 30px; color: var(--body); line-height: 1.65; }
+.quiz__pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.quiz__type {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 26px 26px 28px;
+  border: 1px solid #e6e6ef; border-radius: 10px; background: #fff; color: var(--ink); text-align: left;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.quiz__type small { color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.quiz__type strong { color: var(--navy); font-size: 26px; font-weight: 700; line-height: 1.2; }
+.quiz__type span { padding-right: 46px; color: var(--body); font-size: 14px; line-height: 1.55; }
+.quiz__type i {
+  position: absolute; right: 22px; bottom: 22px; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--grey); color: var(--navy); transition: .25s;
+}
+.quiz__type:hover, .quiz__type:focus-visible { border-color: var(--navy); box-shadow: 0 14px 30px rgba(16, 0, 71, .1); transform: translateY(-2px); }
+.quiz__type:hover i, .quiz__type:focus-visible i { background: var(--red); color: #fff; }
+.quiz__note { margin-top: 22px; color: var(--body); font-size: 13px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .quiz { padding: 32px 20px; }
+  .quiz__title { font-size: 26px; }
+  .quiz__pick { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,0 +1,50 @@
+  <!-- Ana sayfa: yatay bilgi formu bandı (lacivert). Alanlar main.js içindeki ortak doğrulamayı kullanır. -->
+  <section class="lead-band" id="on-kayit" aria-labelledby="band-title">
+    <div class="container">
+      <div class="lead-band__box" data-wow>
+        <div class="lead-band__img" aria-hidden="true">
+          <img src="https://images.pexels.com/photos/8423101/pexels-photo-8423101.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="420" height="380" alt="" loading="lazy">
+        </div>
+        <form class="lead-band__form" id="band-form" action="https://formsubmit.co/esenleringilizkulturr@gmail.com" method="POST" data-ajax novalidate>
+          <p class="lead-band__eyebrow">Ücretsiz danışmanlık</p>
+          <h2 class="lead-band__title" id="band-title">Detaylı bilgi için formu doldurun</h2>
+          <p class="lead-band__sub">Eğitim danışmanımız sizi arayıp size uygun programı birlikte belirlesin.</p>
+          <input type="hidden" name="_subject" value="Web sitesi: yeni ön kayıt talebi">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="Kaynak" value="Ana sayfa bilgi formu">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="lead-band__fields">
+            <div class="field ifield">
+              <label class="sr-only" for="b-name">Ad Soyad</label>
+              <svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>
+              <input id="b-name" name="Ad Soyad" type="text" autocomplete="name" placeholder="Ad Soyad" required minlength="3">
+              <p class="field__error" id="b-name-err"></p>
+            </div>
+            <div class="field ifield">
+              <label class="sr-only" for="b-phone">Telefon</label>
+              <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+              <input id="b-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon" required>
+              <p class="field__error" id="b-phone-err"></p>
+            </div>
+            <div class="field ifield">
+              <label class="sr-only" for="b-course">İlgilendiğiniz eğitim</label>
+              <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+              <select id="b-course" name="Eğitim" required>
+<!-- @include course-options -->
+              </select>
+              <p class="field__error" id="b-course-err"></p>
+            </div>
+            <button type="submit" class="lead-band__btn"><span data-label>Gönder</span></button>
+          </div>
+          <div class="field field--check lead-band__check">
+            <label class="check">
+              <input id="b-kvkk" name="KVKK onayı" type="checkbox" value="Onaylandı" required>
+              <span><a href="kvkk.html" target="_blank">KVKK aydınlatma metnini</a> okudum, benimle iletişime geçilmesini kabul ediyorum.</span>
+            </label>
+            <p class="field__error" id="b-kvkk-err"></p>
+          </div>
+          <div class="form__status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>

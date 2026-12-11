@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&amp;family=Glory:wght@400;500&amp;family=Cairo:wght@200&amp;family=Titillium+Web:wght@300&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=dd549ed8">
+  <link rel="stylesheet" href="assets/css/style.css?v=00a08005">
 
   <title>İngiliz Kültür Esenler | Yabancı Dil Kursu · Menderes, Esenler</title>
   <meta name="description" content="İngiliz Kültür Yabancı Dil Kursu Esenler şubesi: çocuk, genç ve yetişkinler için İngilizce, konuşma odaklı İngilizce, YDS, YÖKDİL, IELTS, TOEFL hazırlık. Menderes'te, her gün 09:00–22:00.">
@@ -65,6 +65,8 @@
   <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M21.7 2.3 1.9 10.4c-.8.3-.8 1.5.1 1.8l5 1.7 1.8 6c.2.8 1.2 1 1.8.4l2.8-2.7 5 3.7c.6.4 1.4.1 1.6-.6L22.9 3.6c.2-.9-.5-1.6-1.2-1.3zM9.6 14.1l8.6-7.6-6.9 8.9-.4 3.4z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.5-8 5.5V21h16v-1.5c0-3-3.6-5.5-8-5.5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.5A3.5 3.5 0 0 1 7.5 1H20v17H7.5a1.5 1.5 0 0 0 0 3H20v2H7.5A3.5 3.5 0 0 1 4 19.5v-15zM8 5v2h8V5H8z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
   <symbol id="i-google" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
 </svg>
@@ -371,41 +373,38 @@
   </section>
 
   <!-- 1. Form -->
-  <section class="choosing__area pt-120 pb-90" id="on-kayit" aria-labelledby="form-title">
+  <!-- Ana sayfa: yatay bilgi formu bandı (lacivert). Alanlar main.js içindeki ortak doğrulamayı kullanır. -->
+  <section class="lead-band" id="on-kayit" aria-labelledby="band-title">
     <div class="container">
-      <div class="row align-items-center" data-wow>
-        <div class="col-lg-6">
-          <div class="choosing__img mb-30">
-            <img src="https://images.pexels.com/photos/5427868/pexels-photo-5427868.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1080" width="540" height="489" alt="Sınıfta beyaz tahtanın önünde İngilizce dersi anlatan öğretmen" loading="lazy">
-          </div>
+      <div class="lead-band__box" data-wow>
+        <div class="lead-band__img" aria-hidden="true">
+          <img src="https://images.pexels.com/photos/8423101/pexels-photo-8423101.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="420" height="380" alt="" loading="lazy">
         </div>
-        <div class="col-lg-5 col-md-8">
-          <form class="donate-options__form" id="lead-form" action="https://formsubmit.co/esenleringilizkulturr@gmail.com" method="POST" data-ajax novalidate>
-            <h2 class="form-head" id="form-title">Detaylı Bilgi Almak İçin</h2>
-            <p class="form-sub">HEMEN FORMU DOLDUR</p>
-            <input type="hidden" name="_subject" value="Web sitesi: yeni ön kayıt talebi">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="Kaynak" value="Sayfa içi bilgi formu">
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-            <div class="field">
-              <label class="sr-only" for="f-name">Ad Soyad</label>
-              <input id="f-name" name="Ad Soyad" type="text" autocomplete="name" placeholder="Adsoyad" required minlength="3">
-              <p class="field__error" id="f-name-err"></p>
+        <form class="lead-band__form" id="band-form" action="https://formsubmit.co/esenleringilizkulturr@gmail.com" method="POST" data-ajax novalidate>
+          <p class="lead-band__eyebrow">Ücretsiz danışmanlık</p>
+          <h2 class="lead-band__title" id="band-title">Detaylı bilgi için formu doldurun</h2>
+          <p class="lead-band__sub">Eğitim danışmanımız sizi arayıp size uygun programı birlikte belirlesin.</p>
+          <input type="hidden" name="_subject" value="Web sitesi: yeni ön kayıt talebi">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="Kaynak" value="Ana sayfa bilgi formu">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="lead-band__fields">
+            <div class="field ifield">
+              <label class="sr-only" for="b-name">Ad Soyad</label>
+              <svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>
+              <input id="b-name" name="Ad Soyad" type="text" autocomplete="name" placeholder="Ad Soyad" required minlength="3">
+              <p class="field__error" id="b-name-err"></p>
             </div>
-            <div class="field">
-              <label class="sr-only" for="f-phone">Telefon</label>
-              <input id="f-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon No" required>
-              <p class="field__error" id="f-phone-err"></p>
+            <div class="field ifield">
+              <label class="sr-only" for="b-phone">Telefon</label>
+              <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+              <input id="b-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon" required>
+              <p class="field__error" id="b-phone-err"></p>
             </div>
-            <div class="field">
-              <label class="sr-only" for="f-email">E-posta</label>
-              <input id="f-email" name="E-posta" type="email" autocomplete="email" placeholder="Email Adresiniz">
-              <p class="field__error" id="f-email-err"></p>
-            </div>
-            <div class="field">
-              <label class="sr-only" for="f-course">İlgilendiğiniz eğitim</label>
-              <select id="f-course" name="Eğitim" class="donate-select" required>
+            <div class="field ifield">
+              <label class="sr-only" for="b-course">İlgilendiğiniz eğitim</label>
+              <svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+              <select id="b-course" name="Eğitim" required>
           <option value="">Lütfen Eğitim Seçiniz</option>
           <option>Genel İngilizce</option>
           <option>Konuşma Odaklı İngilizce</option>
@@ -419,23 +418,23 @@
           <option>Yurtdışı Eğitim</option>
 
               </select>
-              <p class="field__error" id="f-course-err"></p>
+              <p class="field__error" id="b-course-err"></p>
             </div>
-            <div class="field field--check">
-              <label class="check">
-                <input id="f-kvkk" name="KVKK onayı" type="checkbox" value="Onaylandı" required>
-                <span><a href="kvkk.html" target="_blank">KVKK aydınlatma metnini</a> okudum, benimle iletişime geçilmesini kabul ediyorum.</span>
-              </label>
-              <p class="field__error" id="f-kvkk-err"></p>
-            </div>
-            <button type="submit" class="grb-border-btn form-submit"><span data-label>Arama Talep Et</span></button>
-            <div class="form__status" role="status" aria-live="polite"></div>
-          </form>
-
-        </div>
+            <button type="submit" class="lead-band__btn"><span data-label>Gönder</span></button>
+          </div>
+          <div class="field field--check lead-band__check">
+            <label class="check">
+              <input id="b-kvkk" name="KVKK onayı" type="checkbox" value="Onaylandı" required>
+              <span><a href="kvkk.html" target="_blank">KVKK aydınlatma metnini</a> okudum, benimle iletişime geçilmesini kabul ediyorum.</span>
+            </label>
+            <p class="field__error" id="b-kvkk-err"></p>
+          </div>
+          <div class="form__status" role="status" aria-live="polite"></div>
+        </form>
       </div>
     </div>
   </section>
+
 
   <!-- 2. Hakkımızda -->
   <section class="about__area" id="hakkimizda" aria-labelledby="about-title">
@@ -771,31 +770,16 @@
         <p class="lead-modal__phone"><svg class="ico"><use href="#i-phone"/></svg>0545 475 04 44</p>
       </div>
     </div>
-    <form class="donate-options__form lead-modal__form" id="modal-form" action="https://formsubmit.co/esenleringilizkulturr@gmail.com" method="POST" data-ajax novalidate>
-      <h2 class="form-head" id="m-title">Detaylı Bilgi Almak İçin</h2>
-      <p class="form-sub">HEMEN FORMU DOLDUR</p>
+    <form class="lead-modal__form" id="modal-form" action="https://formsubmit.co/esenleringilizkulturr@gmail.com" method="POST" data-ajax novalidate>
+      <h2 class="lead-modal__title" id="m-title">Formu doldurun,<br><strong>sizi arayalım!</strong></h2>
       <input type="hidden" name="_subject" value="Web sitesi: yeni bilgi talebi">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="Kaynak" value="Bilgi Al açılır formu">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="field">
-        <label class="sr-only" for="m-name">Ad Soyad</label>
-        <input id="m-name" name="Ad Soyad" type="text" autocomplete="name" placeholder="Adsoyad" required minlength="3">
-        <p class="field__error" id="m-name-err"></p>
-      </div>
-      <div class="field">
-        <label class="sr-only" for="m-phone">Telefon</label>
-        <input id="m-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon No" required>
-        <p class="field__error" id="m-phone-err"></p>
-      </div>
-      <div class="field">
-        <label class="sr-only" for="m-email">E-posta</label>
-        <input id="m-email" name="E-posta" type="email" autocomplete="email" placeholder="Email Adresiniz">
-        <p class="field__error" id="m-email-err"></p>
-      </div>
-      <div class="field">
+      <div class="field ifield ifield--box">
         <label class="sr-only" for="m-course">İlgilendiğiniz eğitim</label>
-        <select id="m-course" name="Eğitim" class="donate-select" required data-course-select>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-book"/></svg></span>
+        <select id="m-course" name="Eğitim" required data-course-select>
                     <option value="">Lütfen Eğitim Seçiniz</option>
           <option>Genel İngilizce</option>
           <option>Konuşma Odaklı İngilizce</option>
@@ -811,6 +795,24 @@
         </select>
         <p class="field__error" id="m-course-err"></p>
       </div>
+      <div class="field ifield ifield--box">
+        <label class="sr-only" for="m-name">Ad Soyad</label>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-user"/></svg></span>
+        <input id="m-name" name="Ad Soyad" type="text" autocomplete="name" placeholder="Adınız ve soyadınız" required minlength="3">
+        <p class="field__error" id="m-name-err"></p>
+      </div>
+      <div class="field ifield ifield--box">
+        <label class="sr-only" for="m-email">E-posta</label>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></span>
+        <input id="m-email" name="E-posta" type="email" autocomplete="email" placeholder="E-posta adresiniz">
+        <p class="field__error" id="m-email-err"></p>
+      </div>
+      <div class="field ifield ifield--box">
+        <label class="sr-only" for="m-phone">Telefon</label>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+        <input id="m-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon numaranız" required>
+        <p class="field__error" id="m-phone-err"></p>
+      </div>
       <div class="field field--check">
         <label class="check">
           <input id="m-kvkk" name="KVKK onayı" type="checkbox" value="Onaylandı" required>
@@ -818,7 +820,7 @@
         </label>
         <p class="field__error" id="m-kvkk-err"></p>
       </div>
-      <button type="submit" class="grb-border-btn form-submit"><span data-label>Arama Talep Et</span></button>
+      <button type="submit" class="lead-modal__btn"><span data-label>Bilgi Al</span></button>
       <div class="form__status" role="status" aria-live="polite"></div>
     </form>
     <button class="lead-modal__close" type="button" aria-label="Formu kapat" data-lead-close><svg class="ico"><use href="#i-close"/></svg></button>

@@ -3,7 +3,7 @@
 <head>
 <!-- @include head-common -->
   <title>Ücretsiz İngilizce Seviye Tespit Sınavı | İngiliz Kültür Esenler</title>
-  <meta name="description" content="20 soruluk ücretsiz İngilizce seviye tespit sınavı. A1'den C1'e seviyenizi anında öğrenin, size uygun kursu birlikte seçelim. İngiliz Kültür Esenler.">
+  <meta name="description" content="Yetişkinler ve 7–14 yaş çocuklar için ücretsiz İngilizce seviye tespit sınavı. Seviyenizi anında öğrenin, size uygun kursu birlikte seçelim. İngiliz Kültür Esenler.">
 </head>
 <body id="top">
 <!-- @include header -->
@@ -26,18 +26,33 @@
 
   <section class="quiz-area" aria-label="Sınav">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-8">
-          <div class="section-title mb-30">
-            <div class="border-left"><div class="aciklama-logo"><img src="https://www.ingilizkultur.com/assets/img/logo/ingilizkultur.png" alt="İngiliz Kültür" width="180" height="44"></div></div>
-            <h2 class="k2">İNGİLİZCE SEVİYENİZİ ÖĞRENİN</h2>
-          </div>
-
+      <div class="quiz-wrap">
           <div class="quiz" data-quiz>
-            <!-- Sorular -->
-            <div class="quiz__stage" data-stage>
+            <!-- 1. adım: sınav türü (yetişkin / çocuk). Sorular assets/js/level-test.js içinde. -->
+            <div class="quiz__pick-step" data-pick>
+              <h2 class="quiz__title">Sınavınızı seçin</h2>
+              <p class="quiz__intro">Sınav çoktan seçmelidir ve birkaç dakika sürer. Sorular kolaydan zora sıralıdır; emin olmadığınız soruda size en yakın gelen cevabı seçin. Sonucunuz anında ekranda görünür.</p>
+              <div class="quiz__pick">
+                <button type="button" class="quiz__type" data-type="adult">
+                  <small>20 soru · A1–C1</small>
+                  <strong>Yetişkin</strong>
+                  <span>15 yaş ve üzeri için genel İngilizce seviye tespiti.</span>
+                  <i aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></i>
+                </button>
+                <button type="button" class="quiz__type" data-type="kids">
+                  <small>12 soru · Pre A1–A2</small>
+                  <strong>Çocuk</strong>
+                  <span>7–14 yaş arası çocuklar için seviye tespiti. Velinin yanında çözülmesini öneririz.</span>
+                  <i aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></i>
+                </button>
+              </div>
+              <p class="quiz__note">Bu sınav ön bilgi içindir; kesin yerleşim şubemizde eğitim danışmanımızla yapılır.</p>
+            </div>
+
+            <!-- 2. adım: sorular -->
+            <div class="quiz__stage" data-stage hidden>
               <div class="quiz__progress" aria-hidden="true"><div class="quiz__bar" data-bar></div></div>
-              <p class="quiz__meta"><span data-count>Soru 1 / 20</span><span data-level-hint>A1</span></p>
+              <p class="quiz__meta"><span><span data-type-label>Yetişkin sınavı</span> · <span data-count>Soru 1 / 20</span></span><span data-level-hint>A1</span></p>
               <h3 class="quiz__q" data-question aria-live="polite">Yükleniyor…</h3>
               <div class="quiz__options" data-options role="group" aria-label="Cevap seçenekleri"></div>
               <div class="quiz__nav">
@@ -59,6 +74,7 @@
                 <input type="hidden" name="_subject" value="Web sitesi: seviye tespit sınavı sonucu">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="Kaynak" value="Seviye tespit sınavı">
+                <input type="hidden" name="Sınav türü" data-field-type>
                 <input type="hidden" name="Seviye" data-field-level>
                 <input type="hidden" name="Doğru sayısı" data-field-score>
                 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -81,30 +97,12 @@
                 </div>
                 <button type="submit" class="grb-border-btn form-submit"><span data-label>Sonucumu Gönder</span></button>
                 <div class="form__status" role="status" aria-live="polite"></div>
-                <button class="quiz__restart" type="button" data-restart>Sınavı yeniden çöz</button>
+                <button class="quiz__restart" type="button" data-restart>Başka bir sınav çöz</button>
               </form>
             </div>
 
             <noscript><p>Sınavı çözmek için tarayıcınızda JavaScript açık olmalı. Dilerseniz <a href="tel:+905454750444">0545 475 04 44</a> numarasını arayın; şubemizde yüz yüze seviye belirleyelim.</p></noscript>
           </div>
-        </div>
-
-        <div class="col-lg-4">
-          <aside class="quiz__aside mb-30">
-            <img src="https://images.pexels.com/photos/31875851/pexels-photo-31875851.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="700" height="875" alt="Sınıfta sınav sorularını çözen bir öğrenci" loading="lazy">
-            <ul class="about-points">
-              <li>
-                <div class="points-heading"><h3>Nasıl çalışır?</h3></div>
-                <p>20 soru, yaklaşık 10 dakika. Sorular kolaydan zora sıralı; her dört soru bir seviyeyi ölçer. Emin olmadığınız soruda en yakın gördüğünüz cevabı seçin.</p>
-              </li>
-              <li>
-                <div class="points-heading"><h3>Sonuç</h3></div>
-                <p>Sonucunuz A1–C1 ölçeğinde anında ekranda. Bu sınav ön bilgi içindir; kesin yerleşim şubemizde eğitim danışmanımızla yapılır.</p>
-              </li>
-            </ul>
-            <a href="tel:+905454750444" class="grb-btn">0545 475 04 44<i><svg class="ico"><use href="#i-phone"/></svg></i></a>
-          </aside>
-        </div>
       </div>
     </div>
   </section>
