@@ -13,9 +13,21 @@ const expand = (html, depth = 0) => {
   return html.replace(/<!-- @include ([\w-]+) -->/g, (_, name) => expand(read(`src/partials/${name}.html`), depth + 1));
 };
 
+// <!-- @faq-jsonld --> satırı, src/partials/faq.html'deki sorulardan üretilen FAQPage yapılandırılmış verisiyle değişir.
+// Böylece arama motorlarına giden cevaplar sayfada görünen cevaplarla her zaman aynı kalır.
+const faqJsonLd = () => {
+  const text = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const items = [...read('src/partials/faq.html').matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(([, q, a]) => ({ '@type': 'Question', name: text(q), acceptedAnswer: { '@type': 'Answer', text: text(a) } }));
+  if (!items.length) throw new Error('faq.html: soru bulunamadı');
+  const data = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+};
+
 for (const file of readdirSync(new URL('src/pages/', root))) {
   if (!file.endsWith('.html')) continue;
   let html = expand(read(`src/pages/${file}`));
+  html = html.replace('<!-- @faq-jsonld -->', faqJsonLd);
   html = html.replaceAll('{{year}}', String(new Date().getFullYear()));
   // CSS/JS bağlantılarına içerik özetini ekle: dosya değişince tarayıcı eski kopyayı kullanmaz
   html = html.replace(/"(assets\/(?:css|js)\/[\w.-]+\.(?:css|js))"/g, (_, p) => `"${p}?v=${version(p)}"`);

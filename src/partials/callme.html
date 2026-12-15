@@ -1,0 +1,66 @@
+<!-- "Sizi Arayalım" yan paneli: sağ kenardaki sekme, sağdan açılan bilgi formunu açar.
+     Gönderim, sitedeki diğer formlarla aynı yoldan (FormSubmit → şube e-postası) gider; kontrol ve gönderme assets/js/main.js'de. -->
+<button class="callme-tab" type="button" aria-haspopup="dialog" aria-controls="callme" aria-expanded="false" aria-label="Sizi arayalım: bilgi formunu açın" data-callme-open>
+  <span class="callme-tab__text" aria-hidden="true">Sizi Arayalım</span>
+  <span class="callme-tab__ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+</button>
+
+<dialog class="callme" id="callme" aria-labelledby="cm-title" aria-describedby="cm-desc">
+  <div class="callme__panel">
+    <div class="callme__head">
+      <img class="callme__seal" src="assets/img/rozet.webp" width="225" height="225" alt="" loading="lazy">
+      <p class="callme__eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Sizi arayalım</p>
+      <h2 class="callme__title" id="cm-title">Formu doldurun,<br>danışmanımız size ulaşsın.</h2>
+      <p class="callme__desc" id="cm-desc">Çalışma saatlerimizde arayıp size uygun programı anlatalım.</p>
+      <button class="callme__close" type="button" aria-label="Formu kapat" data-callme-close><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+
+    <form class="callme__form" id="callme-form" action="https://formsubmit.co/esenleringilizkulturr@gmail.com" method="POST" data-ajax novalidate>
+      <input type="hidden" name="_subject" value="Web sitesi: Sizi Arayalım talebi">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="Kaynak" value="Sizi Arayalım yan paneli">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field ifield ifield--box">
+        <label class="sr-only" for="cm-course">İlgilendiğiniz eğitim</label>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-book"/></svg></span>
+        <select id="cm-course" name="Eğitim" required data-course-select>
+          <!-- @include course-options -->
+        </select>
+        <p class="field__error" id="cm-course-err"></p>
+      </div>
+      <div class="field ifield ifield--box">
+        <label class="sr-only" for="cm-name">Ad Soyad</label>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-user"/></svg></span>
+        <input id="cm-name" name="Ad Soyad" type="text" autocomplete="name" placeholder="Adınız ve soyadınız" required minlength="3">
+        <p class="field__error" id="cm-name-err"></p>
+      </div>
+      <div class="field ifield ifield--box">
+        <label class="sr-only" for="cm-email">E-posta</label>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></span>
+        <input id="cm-email" name="E-posta" type="email" autocomplete="email" placeholder="E-posta adresiniz">
+        <p class="field__error" id="cm-email-err"></p>
+      </div>
+      <div class="field ifield ifield--box">
+        <label class="sr-only" for="cm-phone">Telefon</label>
+        <span class="ifield__icon" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+        <input id="cm-phone" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="Telefon numaranız" required>
+        <p class="field__error" id="cm-phone-err"></p>
+      </div>
+      <div class="field field--check">
+        <label class="check">
+          <input id="cm-kvkk" name="KVKK onayı" type="checkbox" value="Onaylandı" required>
+          <span><a href="kvkk.html" target="_blank">KVKK aydınlatma metnini</a> okudum, benimle iletişime geçilmesini kabul ediyorum.</span>
+        </label>
+        <p class="field__error" id="cm-kvkk-err"></p>
+      </div>
+      <button type="submit" class="callme__btn"><span data-label>Bilgi Al</span><i aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></i></button>
+      <div class="form__status" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="callme__foot">
+      <span>Hemen konuşmak isterseniz</span>
+      <a href="tel:+905454750444"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>0545 475 04 44</a>
+      <a href="https://wa.me/905454750444" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</dialog>

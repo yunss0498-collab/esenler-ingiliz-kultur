@@ -327,6 +327,61 @@
     modal.addEventListener('close', () => { document.body.style.overflow = ''; });
   }
 
+  /* ---------- "Sizi Arayalım" yan paneli (bilgi formu) ---------- */
+  // Sağ kenardaki sekme paneli açar. <dialog> odağı panelin içinde tutar; Esc, kapat düğmesi ve
+  // karartılmış alana tıklama paneli kapatır, odak sekmeye döner.
+  const callme = document.getElementById('callme');
+  const callmeTab = document.querySelector('[data-callme-open]');
+  if (callme && callmeTab) {
+    if (typeof callme.showModal !== 'function') {
+      // <dialog> desteklemeyen eski tarayıcı: sekme iletişim sayfasındaki forma gider
+      callmeTab.addEventListener('click', () => { location.href = 'iletisim.html#form'; });
+    } else {
+      const callmeForm = callme.querySelector('form');
+      const openCallme = () => {
+        const status = callmeForm.querySelector('.form__status');
+        if (status && status.classList.contains('is-success')) { status.className = 'form__status'; status.textContent = ''; }
+        if (callme.open) return;
+        settleClosed();
+        callme.showModal();
+        callmeTab.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        // ilk alan açılır liste: mobilde klavye kendiliğinden açılmasın
+        const first = callmeForm.querySelector('select, input:not([type="hidden"]):not(.hp)');
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), 30);
+      };
+      // Kapanış sonrası durum tek yerde: hem animasyon bitince hem de tarayıcı paneli kendisi kapatınca çalışır.
+      const settleClosed = () => {
+        clearTimeout(closeTimer);
+        callme.classList.remove('is-closing');
+        callmeTab.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      };
+      let closeTimer = null;
+      const finishClose = () => {
+        if (callme.open) callme.close();
+        if (!callme.classList.contains('is-closing') && callmeTab.getAttribute('aria-expanded') === 'false') return;
+        settleClosed();
+        callmeTab.focus({ preventScroll: true });
+      };
+      const panel = callme.querySelector('.callme__panel');
+      panel.addEventListener('animationend', (e) => { if (e.target === panel && callme.classList.contains('is-closing')) finishClose(); });
+      const closeCallme = () => {
+        if (!callme.open || callme.classList.contains('is-closing')) return;
+        if (reduceMotion) { finishClose(); return; }
+        callme.classList.add('is-closing');
+        closeTimer = setTimeout(finishClose, 450); // animasyon olayı gelmezse yine kapansın
+      };
+      callmeTab.addEventListener('click', openCallme);
+      callme.querySelectorAll('[data-callme-close]').forEach((b) => b.addEventListener('click', closeCallme));
+      // Esc: kapanış animasyonuyla kapat
+      callme.addEventListener('cancel', (e) => { e.preventDefault(); closeCallme(); });
+      // panelin dışına (karartılmış alana) tıklayınca kapanır
+      callme.addEventListener('click', (e) => { if (e.target === callme) closeCallme(); });
+      callme.addEventListener('close', finishClose);
+    }
+  }
+
   /* ---------- Eğitimlerimiz listesi: üzerine gelinen programın görseli sağda ---------- */
   document.querySelectorAll('.plist').forEach((list) => {
     const rows = [...list.querySelectorAll('.prow')];

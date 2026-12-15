@@ -34,6 +34,7 @@
     "hasMap": "https://maps.google.com/?cid=7463915232511637796"
   }
   </script>
+  <!-- @faq-jsonld -->
 </head>
 <body id="top">
 <!-- @include header -->
@@ -49,12 +50,19 @@
       <source src="https://videos.pexels.com/video-files/6672525/6672525-hd_1280_720_24fps.mp4" type="video/mp4">
     </video>
     <div class="hero__content">
-      <h1 class="hero__title" id="hero-title">
-        <span class="hero__line">İngiliz Kültür</span>
-        <span class="hero__box">Esenler</span>
-        <span class="hero__line hero__line--sub">Yabancı Dil Kursu</span>
-      </h1>
+      <div class="hero__inner">
+        <h1 class="hero__head" id="hero-title">
+          <span class="hero__head-light">Esenler'de İngilizce,</span>
+          <span class="hero__head-bold">konuşarak öğrenin</span>
+        </h1>
+        <p class="hero__lead">Çocuk, genç ve yetişkinler için A1'den C1'e İngilizce, eğitim koçu desteğiyle.</p>
+        <div class="hero__actions">
+          <a class="grb-btn st-2 hero__cta" href="seviye-tespit-sinavi.html">Seviyeni Ücretsiz Öğren</a>
+          <a class="hero__link" href="egitimlerimiz.html">Eğitimleri keşfet <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
     </div>
+    <a class="hero__scroll" href="#on-kayit" aria-label="Aşağı kaydır"><span></span></a>
     <button class="hero__toggle" type="button" data-video-toggle aria-label="Videoyu durdur"><svg class="ico"><use href="#i-pause"/></svg></button>
   </section>
 
@@ -72,7 +80,7 @@
             </div>
             <div class="p-element">
               <div class="ab-border" aria-hidden="true"></div>
-              <div class="award"><img src="https://www.ingilizkultur.com/assets/img/logo/ikdyuvarlak.png" width="135" height="135" alt="İngiliz Kültür Yabancı Dil Kursları amblemi" loading="lazy"></div>
+              <div class="award"><img src="assets/img/rozet.webp" width="225" height="225" alt="Özel Esenler İngiliz Kültür Yabancı Dil Kursları rozeti" loading="lazy"></div>
               <div class="ab-image"><img src="https://images.pexels.com/photos/11796159/pexels-photo-11796159.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" width="344" height="400" alt="Londra'da Big Ben saat kulesi" loading="lazy"></div>
             </div>
           </div>
@@ -80,7 +88,7 @@
         <div class="col-xl-6 col-lg-7">
           <div class="about__content mb-30">
             <div class="section-title mb-30">
-              <div class="border-left"><div class="aciklama-logo"><img src="https://www.ingilizkultur.com/assets/img/logo/ingilizkultur.png" alt="İngiliz Kültür" width="180" height="44"></div></div>
+              <div class="border-left"><div class="aciklama-logo"><img src="assets/img/logo.webp" alt="Özel Esenler İngiliz Kültür Yabancı Dil Kursu" width="640" height="194"></div></div>
               <h2 class="ar3" id="about-title">HAKKIMIZDA</h2>
             </div>
             <p>İngiliz Kültür Esenler, 2006 yılından bu yana yabancı dil eğitimi veren ve Türkiye genelinde 100'ü aşkın şubesi bulunan İngiliz Kültür Yabancı Dil Kursları'nın Esenler şubesidir. Menderes'teki sınıflarımızda çocuklara, gençlere ve yetişkinlere İngilizceyi ezberle değil, konuşarak öğretiyoruz. Her öğrencimizin gelişimini düzenli takip ediyor, eksiklerine göre kişiye özel bir çalışma planı hazırlıyoruz.</p>
@@ -103,6 +111,8 @@
 <!-- @include programs -->
 
 <!-- @include reviews -->
+
+<!-- @include faq -->
 
 <!-- @include hire -->
 
